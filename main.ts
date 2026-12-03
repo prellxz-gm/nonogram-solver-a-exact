@@ -492,6 +492,10 @@ function probe(p, st, budget) {
     const r = p.propagate(st, budget, -1, -1);
     if (r !== 'stuck') return r;
     // Give up early when a pass barely moves anything: probing is spent.
+    // (A pass that cracks a puzzle settles a large fraction of it; the 0.5%
+    // threshold only stops passes that settle almost nothing. A higher
+    // threshold was tried and lost a mid puzzle whose first pass settled
+    // between 0.5% and 5% but whose second pass cracked it.)
     const settledThisPass = st.g.length - st.unk - settledAtStart;
     if (settledThisPass < Math.max(2, unkAtStart * 0.005)) return 'stuck';
   }
